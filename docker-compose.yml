@@ -1,0 +1,15 @@
+services:
+  # Serviço base para rodar exclusivamente via CPU
+  ollama-cpu:
+    image: ollama/ollama:latest
+    container_name: ollama_cpu
+    profiles:
+      - cpu
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
