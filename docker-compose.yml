@@ -33,7 +33,7 @@ services:
     profiles:
       - nvidia
     ports:
-      - "11434:1143
+      - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
     deploy:
@@ -43,6 +43,18 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
+    restart: unless-stopped
+
+  # Serviço do Node.js
+  server-node:
+    image: node:20-alpine
+    container_name: backend_node
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app
+    working_dir: /app
+    command: tail -f /dev/null
     restart: unless-stopped
 
 volumes:
