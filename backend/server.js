@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const { executarAgenteEspecialista } = require('./agent');
 
 const app = express();
 app.use(cors());
@@ -9,23 +10,18 @@ app.use(express.static('/frontend'));
 app.post('/api/agent', async (req, res) => {
     const { pergunta } = req.body;
 
-    try {
-        const respostaOllama = await fetch('http://ollama-cpu:11434/api/generate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                model: 'llama3.1',
-                prompt: pergunta,
-                stream: false
-            })
-        });
+    if (!pergunta) {
+        return res.status(400).json({ error: 'Nenhuma pergunta foi enviada.' });
+    }
 
-        const data = await respostaOllama.json();
-        res.json({ resposta: data.response });
+    try {
+        // Delega a tarefa para o módulo do agente
+        const respostaFinal = await executarAgenteEspecialista(pergunta);
+        res.json({ resposta: respostaFinal });
 
     } catch (error) {
         console.error(error);
-        res.status(500).json({ error: 'Erro de comunicação com o LLaMA.' });
+        res.status(500).json({ error: error.message });
     }
 });
 
