@@ -11,5 +11,39 @@ services:
       - ollama_data:/root/.ollama
     restart: unless-stopped
 
+  # Serviço para rodar em GPU's AMD
+  ollama-amd:
+    image: ollama/ollama:rocm
+    container_name: ollama_amd
+    profiles:
+      - amd
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    devices:
+      - "/dev/kfd:/dev/kfd"
+      - "/dev/dri:/dev/dri"
+    restart: unless-stopped
+
+  # Serviço para rodar em GPU's NVIDIA
+  ollama-nvidia:
+    image: ollama/ollama:latest
+    container_name: ollama_nvidia
+    profiles:
+      - nvidia
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
 volumes:
   ollama_data:
