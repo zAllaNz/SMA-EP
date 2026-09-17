@@ -53,8 +53,9 @@ services:
       - "3000:3000"
     volumes:
       - ./backend:/app
+      - ./frontend:/frontend
     working_dir: /app
-    command: tail -f /dev/null
+    command: sh -c "npm install && node server.js"
     restart: unless-stopped
 
 volumes:
