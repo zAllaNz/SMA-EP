@@ -1,0 +1,61 @@
+services:
+  # Serviço base para rodar exclusivamente via CPU
+  ollama-cpu:
+    image: ollama/ollama:latest
+    container_name: ollama_cpu
+    profiles:
+      - cpu
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  # Serviço para rodar em GPU's AMD
+  ollama-amd:
+    image: ollama/ollama:rocm
+    container_name: ollama_amd
+    profiles:
+      - amd
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    devices:
+      - "/dev/kfd:/dev/kfd"
+      - "/dev/dri:/dev/dri"
+    restart: unless-stopped
+
+  # Serviço para rodar em GPU's NVIDIA
+  ollama-nvidia:
+    image: ollama/ollama:latest
+    container_name: ollama_nvidia
+    profiles:
+      - nvidia
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Serviço do Node.js
+  server-node:
+    image: node:20-alpine
+    container_name: backend_node
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend:/app
+    working_dir: /app
+    command: tail -f /dev/null
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
