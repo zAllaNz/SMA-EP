@@ -7,7 +7,7 @@ async function runSpecialistAgent(userPrompt) {
                 model: 'llama3.1',
                 prompt: `Você é um agente de inteligência artificial especialista na área de conhecimento exata exigida pelo assunto da pergunta a seguir. Analise o tema do texto do usuário, assuma imediatamente o papel do profissional mais qualificado para respondê-lo e responda com máxima precisão técnica, mantendo um tom profissional e direto.
 
-Pergunta do usuário: "${userPrompt}"`,
+                Pergunta do usuário: "${userPrompt}"`,
                 stream: false
             })
         });

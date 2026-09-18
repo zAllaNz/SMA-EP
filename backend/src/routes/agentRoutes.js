@@ -1,8 +1,9 @@
 const express = require('express');
 const router = express.Router();
 const { runSpecialistAgent } = require('../agents/specialistAgent');
+const { runRefinerAgent } = require('../agents/refinerAgent');
 
-router.post('/agent', async (req, res) => {
+router.post('/specialist', async (req, res) => {
     const { pergunta } = req.body;
 
     if (!pergunta) {
@@ -12,6 +13,22 @@ router.post('/agent', async (req, res) => {
     try {
         const result = await runSpecialistAgent(pergunta);
         res.json({ resposta: result });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: error.message });
+    }
+});
+
+router.post('/refine', async (req, res) => {
+    const { pergunta } = req.body;
+
+    if (!pergunta) {
+        return res.status(400).json({ error: 'Nenhuma pergunta foi enviada para refinamento.' });
+    }
+
+    try {
+        const promptRefinado = await runRefinerAgent(pergunta);
+        res.json({ resposta: promptRefinado });
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: error.message });
