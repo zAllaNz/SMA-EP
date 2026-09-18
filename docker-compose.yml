@@ -55,7 +55,7 @@ services:
       - ./backend:/app
       - ./frontend:/frontend
     working_dir: /app
-    command: sh -c "npm install && node server.js"
+    command: sh -c "npm install && node --watch server.js"
     restart: unless-stopped
 
 volumes:
