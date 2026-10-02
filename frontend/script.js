@@ -4,6 +4,7 @@ async function enviarPergunta() {
     divResposta.innerText = "Processando...";
 
     try {
+        console.log("tá aqui?");
         const response = await fetch('http://localhost:3000/api/refine', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

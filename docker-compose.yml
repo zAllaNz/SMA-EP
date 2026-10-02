@@ -6,9 +6,13 @@ services:
     profiles:
       - cpu
     ports:
-      - "11434:11434"
+      - "${OLLAMA_PORT}:11434"
     volumes:
       - ollama_data:/root/.ollama
+    networks:
+      default:
+        aliases:
+          - ${OLLAMA_SERVICE_NAME}
     restart: unless-stopped
 
   # Serviço para rodar em GPU's AMD
@@ -18,12 +22,16 @@ services:
     profiles:
       - amd
     ports:
-      - "11434:11434"
+      - "${OLLAMA_PORT}:11434"
     volumes:
       - ollama_data:/root/.ollama
     devices:
       - "/dev/kfd:/dev/kfd"
       - "/dev/dri:/dev/dri"
+    networks:
+      default:
+        aliases:
+          - ${OLLAMA_SERVICE_NAME}
     restart: unless-stopped
 
   # Serviço para rodar em GPU's NVIDIA
@@ -33,7 +41,7 @@ services:
     profiles:
       - nvidia
     ports:
-      - "11434:11434"
+      - "${OLLAMA_PORT}:11434"
     volumes:
       - ollama_data:/root/.ollama
     deploy:
@@ -43,6 +51,10 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
+    networks:
+      default:
+        aliases:
+          - ${OLLAMA_SERVICE_NAME}
     restart: unless-stopped
 
   # Serviço do Node.js
@@ -50,7 +62,10 @@ services:
     image: node:20-alpine
     container_name: backend_node
     ports:
-      - "3000:3000"
+      - "${NODE_PORT}:3000"
+    environment:
+      - OLLAMA_HOST=${OLLAMA_HOST}
+      - CHOKIDAR_USEPOLLING=true
     volumes:
       - ./backend:/app
       - ./frontend:/frontend
