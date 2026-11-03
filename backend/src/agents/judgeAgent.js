@@ -36,7 +36,7 @@ async function runJudgeAgent(userPrompt) {
                 Formulário de avaliação (notas e evidências linguísticas):
                 - Clareza e Estrutura (1-5):
                 - Qualidade Linguística (1-5):
-                - Imparcialidade (1-5):`,
+                - Contexto Técnico (1-5):`,
                 stream: false,
             })
         });

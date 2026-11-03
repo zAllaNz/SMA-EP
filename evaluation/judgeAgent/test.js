@@ -4,7 +4,7 @@ const { parse } = require('csv-parse/sync');
 const puppeteer = require('puppeteer');
 
 const FRONTEND_URL = 'http://localhost:3000';
-const ITERATIONS = 1;
+const ITERATIONS = 2;
 const INPUT_CSV = path.join(__dirname, 'prompts.csv');
 const OUTPUT_CSV = path.join(__dirname, 'resultados_testes.csv');
 
@@ -48,7 +48,7 @@ async function runTests() {
                             
                             return text !== '' && (!text.includes("Processando..."));
                         },
-                        { timeout: 1800000, polling: 10000 }
+                        { timeout: 180000, polling: 10000 }
                     );
                     const resultText = await page.$eval('#result-output', el => el.innerText);
                     const notas = extrairNotasDoTexto(resultText);
@@ -56,12 +56,10 @@ async function runTests() {
                     console.log(`Notas extraídas -> Clareza: ${notas.clareza}, Linguística: ${notas.linguistica}, Técnico: ${notas.tecnico}`);
                     let feedback = resultText.replace(/(\r\n|\n|\r)/gm, " "); // Remove quebras de linha para não quebrar o CSV
 
-                    // Gravação incremental imediata no CSV de saída
-                    const timestamp = new Date().toISOString();
-                    const csvLine = `"${promptId}",${i},"${promptText.replace(/"/g, '""')}","${clareza}","${linguistica}","${tecnico}","${feedback.replace(/"/g, '""')}"\n`;
+                    const csvLine = `"${promptId}",${i},"${promptText.replace(/"/g, '""')}","${notas.clareza}","${notas.linguistica}","${notas.tecnico}","${feedback.replace(/"/g, '""')}"\n`;
                     fs.appendFileSync(OUTPUT_CSV, csvLine, 'utf-8');
 
-                    process.stdout.write(`.`); // Progresso visual por iteração
+                    process.stdout.write(`.`);
                 } catch (iterError) {
                     console.error(`\n[Erro na iteração ${i} do prompt ${promptId}]:`, iterError.message);
                 }
