@@ -6,6 +6,7 @@ const { runJudgeAgent } = require('../agents/judgeAgent');
 
 router.post('/judge', async (req, res) => {
     const { pergunta } = req.body;
+    console.log(pergunta);
 
     if (!pergunta) {
         return res.status(400).json({ error: 'Nenhuma pergunta foi enviada para a avaliação.' });

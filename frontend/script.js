@@ -1,6 +1,6 @@
 async function enviarPergunta() {
-    const pergunta = document.getElementById('pergunta').value;
-    const divResposta = document.getElementById('resposta');
+    const pergunta = document.getElementById('prompt-input').value;
+    const divResposta = document.getElementById('result-output');
     divResposta.innerText = "Processando...";
 
     try {
