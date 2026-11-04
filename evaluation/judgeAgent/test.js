@@ -4,7 +4,7 @@ const { parse } = require('csv-parse/sync');
 const puppeteer = require('puppeteer');
 
 const FRONTEND_URL = 'http://localhost:3000';
-const ITERATIONS = 2;
+const ITERATIONS = 100;
 const INPUT_CSV = path.join(__dirname, 'prompts.csv');
 const OUTPUT_CSV = path.join(__dirname, 'resultados_testes.csv');
 
@@ -21,7 +21,7 @@ async function runTests() {
     }
 
     console.log('Iniciando testes...');
-    const browser = await puppeteer.launch({ headless: false });
+    const browser = await puppeteer.launch({ headless: true });
     const page = await browser.newPage();
 
     try {
@@ -72,7 +72,6 @@ async function runTests() {
     } finally {
         await browser.close();
     }
-    console.log(fileContent);
 }
 
 function extrairNotasDoTexto(texto) {

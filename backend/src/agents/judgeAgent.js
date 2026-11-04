@@ -19,24 +19,16 @@ async function runJudgeAgent(userPrompt) {
                 2. Atribua uma nota à instrução do usuário, sendo 1 a mais baixa e 5 a mais alta, com base nos critérios de avaliação.
                 3. Para cada nota, inclua evidências linguísticas sobre a análise.
 
-                Escala de Pontuações 1-5: Aplica a mesma interpreção para avaliação de cada critério definido anteriormente (Clareza e Estrutura, Qualidade Linguística e Contexto Técnico):
-
-                1 - Ruim: O critério não é atendido. As falhas impedem a compreensão da tarefa ou a tornam irreconhecível. Instrução estruturada de forma vaga ou ambígua, totalmente desprovida de estrutura lógica, gramática adequada ou contexto computacional. O modelo falha na interpretação, resultando em desvio completo do objetivo da tarefa.
-
-                2 - Insuficiente: A instrução apresenta deficiências significativas no critério avaliado, que podem prejudicar a compreensão da tarefa ou a qualidade da resposta gerada. O modelo precisaria assumir premissas significativas, o que resultaria em respostas superficiais.
-
-                3 - Regular: A instrução atende parcialmente aos requisitos do critério avaliado, mas apresenta lacunas ou problemas que podem comprometer parcialmente o resultado.
-
-                4 - Adequado: A instrução atende satisfatoriamente aos requisitos do critério avaliado, apresentando falhas pontuais que não comprometem a qualidade da resposta gerada. 
-
-                5 - Excelente:  A instrução atende plenamente aos requisitos do critério avaliado, sem falhas relevantes que comprometam a compreensão da tarefa ou a qualidade da resposta esperada.
-
                 Prompt inicial do usuário:"${userPrompt}"
                 
                 Formulário de avaliação (notas e evidências linguísticas):
                 - Clareza e Estrutura (1-5):
                 - Qualidade Linguística (1-5):
-                - Contexto Técnico (1-5):`,
+                - Contexto Técnico (1-5):
+                
+                Atribua a avaliação com esse formato: "Critério (1-5): nota"
+                Exemplo: Clareza e Estrutura (1-5): 4
+                Mantenha sempre o mesmo modelo`,
                 stream: false,
             })
         });
