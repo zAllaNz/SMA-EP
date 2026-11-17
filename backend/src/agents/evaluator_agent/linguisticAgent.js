@@ -20,20 +20,17 @@ async function runLinguisticAgent(userPrompt) {
 
                 1 - Ruim: A instrução apresenta erros gramaticais e problemas de construção das frases graves que comprometem significativamente sua compreensão. O vocabulário é inadequado ou dificulta a interpretação do texto.
 
-                2 - Insuficiente: A instrução contém diversos erros gramaticais, frases mal construídas ou uso excessivo de expressões informais e termos imprecisos que prejudicam sua leitura e compreensão.
-
-                3 - Regular: Há erros recorrentes de gramática, pontuação ou construção de frases, ou uso de linguagem informal. O sentido geral é preservado e compreensível, mas algum trecho exige releitura ou pode ser interpretado de mais de uma forma.
-
-                4 - Adequado: A instrução apresenta uma boa qualidade gramatical, frases bem construídas e vocabulário adequado. Existem pequenos problemas linguísticos, mas eles não comprometem significativamente a leitura ou a compreensão.
-
                 5 - Excelente: A instrução apresenta escrita correta, fluida e natural, com construções estruturais adequadas e vocabulário preciso. Não contém problemas linguísticos relevantes que prejudiquem a comunicação. Termos técnicos da computação, siglas de uso corrente (API, SQL, JSON) e identificadores de código não contam como abreviação nem como informalidade.
-
 
                 Prompt inicial do usuário: "${userPrompt}"
 
                 Retorne a avaliação neste formato estrito:
                 - Qualidade Linguística: [Apenas o número]
-                - Evidências: [Justificativa]`,
+                - Evidências: [Justificativa]
+                Não utilize asteriscos (*)
+                Exemplo de saída inválida:
+                **Qualidade Linguística:** 2
+                **Evidências:** ...`,
                 stream: false
             })
         });

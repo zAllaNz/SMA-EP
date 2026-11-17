@@ -18,21 +18,19 @@ async function runTechnicalAgent(userPrompt) {
                 
                 Escala de Pontuações:
 
-                1 - Ruim: A instrução não fornece contexto suficiente para identificar o problema computacional ou o resultado desejado. As informações disponíveis são insuficientes para determinar o que precisa ser resolvido.
-
-                2 - Insuficiente: A instrução apresenta uma ideia geral do problema, mas omite informações essenciais sobre seu contexto, objetivo ou aspectos técnicos relevantes (como stack utilizada, trecho de código, tema do problema). A elaboração de uma solução exigiria diversas suposições.
-
-                3 - Regular: A instrução permite identificar o problema principal e o resultado esperado, mas apresenta lacunas em informações técnicas, restrições ou detalhes do contexto que podem influenciar de forma moderada na solução.
-
-                4 - Adequado: A instrução apresenta contexto suficiente, objetivo definido e informações técnicas relevantes para orientar uma solução adequada. Existem pequenas lacunas ou imprecisões que provavelmente não comprometem o resultado.
+                1 - Ruim: A instrução é curta mas permite identificar de forma genérica o problema ou objetivo, porém omite informações essenciais para compreender o contexto técnico e elaborar uma solução. A instrução não deixa explícita quais ferramentas, arquiteturas ou código estão sendo utilizados, a resposta exigiria diversas suposições do modelo.
 
                 5 - Excelente: A instrução apresenta de forma clara o problema computacional, o contexto, o objetivo e as informações técnicas relevantes. Utiliza de técnicas de engenharia de prompt para guiar de forma eficiente o agente, especifica corretamente as tecnologias utilizadas, as condições de execução e as restrições da tarefa, sem apresentar imprecisões técnicas relevantes.
 
                 Prompt inicial do usuário: "${userPrompt}"
 
                 Retorne a avaliação neste formato estrito:
-                - Contexto Técnico(1-5): [Apenas o número]
-                - Evidências: [Justificativa]`,
+                - Contexto Técnico: [Apenas o número]
+                - Evidências: [Justificativa]
+                Não utilize asteriscos (*)
+                Exemplo de saída inválida:
+                **Contexto Técnico:** 2
+                **Evidências:** ...`,
                 stream: false
             })
         });

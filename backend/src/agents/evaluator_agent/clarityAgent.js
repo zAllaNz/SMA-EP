@@ -19,19 +19,17 @@ async function runClarityAgent(userPrompt) {
 
                 1 - Ruim: A instrução é completamente ambígua, desorganizada ou incompreensível. Não é possível identificar o que está sendo solicitado, devido à ausência ou à desorganização das informações essenciais.
 
-                2 - Insuficiente: A instrução apresenta alguma indicação do que o usuário deseja, mas contém ambiguidades que podem ser confundidas com temas de outras áreas, informações desordenadas ou omissões que dificultam a compreensão da tarefa.
-
-                3 - Regular: A intenção principal pode ser compreendida, mas existem ambiguidades pontuais, informações insuficientemente detalhadas ou problemas de organização que podem levar a interpretações diferentes.
-
-                4 - Adequado: A instrução é clara e bem organizada, com objetivo compreensível e informações apresentadas em uma sequência lógica. Existem apenas pequenas ambiguidades ou omissões que dificilmente comprometem a compreensão geral.
-
                 5 - Excelente: A instrução apresenta informações claras, explícitas, concisas e logicamente organizadas. O objetivo e os requisitos estão compreensíveis, sem ambiguidades relevantes que possam comprometer a interpretação da tarefa.
 
                 Prompt inicial do usuário: "${userPrompt}"
 
                 Retorne a avaliação neste formato estrito:
-                - Clareza e Estrutura (1-5): [Apenas o número]
-                - Evidências: [Justificativa]`,
+                - Clareza e Estrutura: [Apenas o número],
+                - Evidências: [Justificativa]
+                Não utilize asteriscos (*)
+                Exemplo de saída inválida:
+                **Clareza e Estrutura:** 2
+                **Evidências:** ...`,
                 stream: false
             })
         });

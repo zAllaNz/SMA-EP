@@ -4,7 +4,7 @@ const { parse } = require('csv-parse/sync');
 const puppeteer = require('puppeteer');
 
 const FRONTEND_URL = 'http://localhost:3000';
-const ITERATIONS = 2;
+const ITERATIONS = 1;
 const INPUT_CSV = path.join(__dirname, 'prompts.csv');
 const OUTPUT_CSV = path.join(__dirname, 'resultados_testes.csv');
 
@@ -21,7 +21,7 @@ async function runTests() {
     }
 
     console.log('Iniciando testes...');
-    const browser = await puppeteer.launch({ headless: false });
+    const browser = await puppeteer.launch({ headless: true });
     const page = await browser.newPage();
 
     try {
@@ -72,13 +72,12 @@ async function runTests() {
     } finally {
         await browser.close();
     }
-    console.log(fileContent);
 }
 
 function extrairNotasDoTexto(texto) {
-    const regexClareza = /Clareza e Estrutura\s*\(1-5\)\s*:\s*(\d+)/i;
-    const regexLinguistica = /Qualidade Linguística\s*\(1-5\)\s*:\s*(\d+)/i;
-    const regexTecnico = /Contexto Técnico\s*\(1-5\)\s*:\s*(\d+)/i;
+    const regexClareza = /Clareza e Estrutura\s*:\s*(\d+)/i;
+    const regexLinguistica = /Qualidade Linguística\s*:\s*(\d+)/i;
+    const regexTecnico = /Contexto Técnico\s*:\s*(\d+)/i;
 
     const matchClareza = texto.match(regexClareza);
     const matchLinguistica = texto.match(regexLinguistica);
