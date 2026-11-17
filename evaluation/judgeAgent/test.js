@@ -72,7 +72,6 @@ async function runTests() {
     } finally {
         await browser.close();
     }
-    console.log(fileContent);
 }
 
 function extrairNotasDoTexto(texto) {
