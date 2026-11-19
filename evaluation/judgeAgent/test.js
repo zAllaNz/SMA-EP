@@ -75,9 +75,9 @@ async function runTests() {
 }
 
 function extrairNotasDoTexto(texto) {
-    const regexClareza = /Clareza e Estrutura\s*\(1-5\)\s*:\s*(\d+)/i;
-    const regexLinguistica = /Qualidade Linguística\s*\(1-5\)\s*:\s*(\d+)/i;
-    const regexTecnico = /Contexto Técnico\s*\(1-5\)\s*:\s*(\d+)/i;
+    const regexClareza = /Clareza e Estrutura\s*:\s*(\d+)/i;
+    const regexLinguistica = /Qualidade Linguística\s*:\s*(\d+)/i;
+    const regexTecnico = /Contexto Técnico\s*:\s*(\d+)/i;
 
     const matchClareza = texto.match(regexClareza);
     const matchLinguistica = texto.match(regexLinguistica);
