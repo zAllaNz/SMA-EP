@@ -4,7 +4,7 @@ const { parse } = require('csv-parse/sync');
 const puppeteer = require('puppeteer');
 
 const FRONTEND_URL = 'http://localhost:3000';
-const ITERATIONS = 1;
+const ITERATIONS = 100;
 const INPUT_CSV = path.join(__dirname, 'prompts.csv');
 const OUTPUT_CSV = path.join(__dirname, 'resultados_testes.csv');
 
