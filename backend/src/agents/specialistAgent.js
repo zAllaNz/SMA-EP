@@ -8,10 +8,12 @@ async function runSpecialistAgent(userPrompt) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: 'llama3.1',
-                prompt: `Você é um agente de inteligência artificial especialista na área de conhecimento exata exigida pelo assunto da pergunta a seguir. Analise o tema do texto do usuário, assuma imediatamente o papel do profissional mais qualificado para respondê-lo e responda com máxima precisão técnica, mantendo um tom profissional e direto.
-
+                prompt: `Você é um agente de inteligência artificial especialista na área de computação, o usuário te passou uma pergunta com a especialidade em evidencia. Analise a questão por completo, identifique a subarea da computação, responda tudo que se pede no texto. Gere a resposta em tom técnico, não inclua simbolos descenessário (como **), tente estrutura a resposta em um ou dois parágrafos.
                 Pergunta do usuário: "${userPrompt}"`,
-                stream: false, options:{'temperature': 0.5},
+                stream: false, 
+                options:{
+                    'temperature': 0.2
+                },
             })
         });
 
