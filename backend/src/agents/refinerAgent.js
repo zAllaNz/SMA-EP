@@ -7,9 +7,17 @@ async function runRefinerAgent(userPrompt) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: 'llama3.1',
-                prompt: `Você é um Agente Especialista em Engenharia de Prompt. Sua tarefa é reescrever e otimizar o prompt enviado pelo usuário abaixo, aplicando técnicas avançadas como: roleprompt (assumir a persona), chain-of-thought (cadeia de pensamento), few-shot prompting (fornecer exemplos de entrada e saída) e orientações de precisão técnica.
-                
-                Retorne apenas o prompt refinado e melhorado, explicações ou introduções adicionais.
+                prompt: `Você é um Agente Especialista em Engenharia de Prompts. Sua tarefa é reescrever e otimizar a instrução enviada pelo usuário, aplicando as seguintes técnicas de Engenharia de Prompts:
+
+                    - Zero-Shot Prompting: reformule a instrução de maneira clara, objetiva e estruturada, explicitando a tarefa a ser realizada sem fornecer exemplos de entrada e saída.
+
+                    - Role Prompting: atribua ao modelo um papel ou uma especialidade adequada ao contexto técnico e ao objetivo da instrução.
+
+                    - Style Prompting: estabeleça orientações sobre o estilo, o tom, a linguagem e a estrutura da resposta esperada, considerando a natureza da solicitação do usuário.
+
+                    Durante o refinamento, preserve a intenção original do usuário, as informações fornecidas e as restrições estabelecidas. Não introduza informações contextuais ou requisitos que não tenham sido fornecidos ou que não possam ser inferidos da instrução original.
+
+                    Retorne exclusivamente o prompt refinado, sem explicações, comentários, introduções adicionais ou respostas à tarefa solicitada.
 
                 Prompt original do usuário: "${userPrompt}"`,
                 stream: false,
