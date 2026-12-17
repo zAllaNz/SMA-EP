@@ -1,16 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMA Engenheiro de Prompt</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMA Engenheiro de Prompt</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
-<body>
-    <h2>Engenheiro de Prompt</h2>
-    <textarea id="prompt-input" placeholder="Digite seu prompt aqui..."></textarea><br>
-    <button id="submit-btn" onclick="enviarPergunta()">Enviar</button>
-    <div id="result-output">A resposta gerada aparecerá aqui...</div>
-</body>
-</html>
+<body><main>
+<header><span class="logo" aria-hidden="true">✦</span><div><h1>Engenheiro de Prompt</h1><p>Sistema multiagente para refinamento autônomo</p></div></header>
+<form class="panel" id="prompt-form">
+<label for="prompt-input">Instrução do usuário</label><p>Insira o prompt que deseja avaliar e aprimorar.</p>
+<textarea id="prompt-input" placeholder="Digite seu prompt aqui..." required></textarea>
+<div class="actions"><button id="submit-btn" type="submit">Enviar prompt →</button></div>
+</form>
+<section aria-labelledby="evaluation-title"><h2 id="evaluation-title">Avaliação do prompt</h2>
+<div class="criteria">
+<article class="panel criterion"><h3>Clareza e estrutura</h3><div class="score"><strong id="clarity-score">—</strong> / 5</div><progress id="clarity-progress" max="5" value="0" aria-label="Clareza e estrutura"></progress></article>
+<article class="panel criterion"><h3>Qualidade linguística</h3><div class="score"><strong id="linguistic-score">—</strong> / 5</div><progress id="linguistic-progress" max="5" value="0" aria-label="Qualidade linguística"></progress></article>
+<article class="panel criterion"><h3>Contexto técnico</h3><div class="score"><strong id="technical-score">—</strong> / 5</div><progress id="technical-progress" max="5" value="0" aria-label="Contexto técnico"></progress></article>
+</div><div class="panel summary" aria-live="polite"><div class="summary-line"><span>Pontuação geral</span><strong id="total-score">— / 15</strong></div><progress id="total-progress" max="15" value="0" aria-label="Pontuação geral"></progress><p id="evaluation-status">Aguardando avaliação.</p></div></section>
+<section class="panel result"><h2>Resultado do processamento</h2><div id="result-output" role="status" aria-live="polite">A resposta gerada aparecerá aqui...</div></section>
+</main></body></html>
